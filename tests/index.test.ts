@@ -7,20 +7,16 @@ describe("Hello to Bob", () => {
     const result = sayHello("Bob");
     expect(result).toBe("Hello BOB");
   });
-  it("throws an error if I don't pass a string", () => {
-    expect(() => sayHello(12)).toThrow(ERROR_MESSAGES.stringError);
+  it.each([
+    [12, "a number"],
+    [null, "this is a null"],
+    [undefined, "undefined value"],
+  ])("throws an error for each pass: %s, %s", (input, _description) => {
+    expect(() => sayHello(input)).toThrow(ERROR_MESSAGES.stringError);
   });
 
   it("throws when passed a boolean", () => {
     expect(() => sayHello(true)).toThrow(ERROR_MESSAGES.stringError);
-  });
-
-  it("throws when passed null", () => {
-    expect(() => sayHello(null)).toThrow(ERROR_MESSAGES.stringError);
-  });
-
-  it("throws when passed no argument", () => {
-    expect(() => sayHello()).toThrow(ERROR_MESSAGES.stringError);
   });
 
   it("throws when passed an object", () => {

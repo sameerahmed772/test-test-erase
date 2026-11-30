@@ -1,6 +1,6 @@
 import { ERROR_MESSAGES } from "./assets/error-messages";
 
-export function sayHello(name) {
+export function sayHello(name: unknown): string {
   if (typeof name !== "string") {
     throw new Error(ERROR_MESSAGES.stringError);
   }
@@ -9,5 +9,7 @@ export function sayHello(name) {
 }
 
 // console.log(sayHello({name: "susan"}));
+
+// console.log(sayHello(true));
 
 // console.log("finished ...");

@@ -9,8 +9,14 @@
 ```
 intro/
 ├── src/
-│   └── index.js          # Source code
+│   ├── index.ts          # Source code
+│   └── assets/
+│       └── error-messages.ts
 ├── tests/
-│   └── index.test.js     # Test suite
+│   └── index.test.ts     # Test suite
+├── tsconfig.json
 └── package.json
 ```
+
+Vitest runs the tests with `npm test`. Run `npm run typecheck` to check the
+source and tests with TypeScript.
